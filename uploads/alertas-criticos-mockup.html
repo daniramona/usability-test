@@ -1,0 +1,518 @@
+<title>Alertas Críticos Seller Center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#EDEEF0; --panel:#F6F6F6; --card:#FFFFFF; --line:#E5E5E5; --line-strong:#D8D8D8;
+    --ink:#222222; --ink-2:#555555; --ink-3:#8A8A8A;
+    --orange:#EE4D2D; --orange-soft:#FFF1EE; --link:#2673DD; --info-bg:#EAF3FF; --info-line:#B9D3F3;
+    --crit:#D0011B; --crit-bg:#FFF3F3; --crit-line:#F5C2C2;
+    --warn:#B86E00; --warn-bg:#FFF8E6; --warn-line:#F2DDA6;
+    --ok:#1F8F4E; --ok-bg:#EAF7EF;
+    --manual:#5B3FD1; --manual-bg:#F1EDFF; --manual-line:#D5CBF7;
+    --note:#1B1B1B; --note-ink:#F5F5F5;
+    --radius:4px; --shadow:0 1px 2px rgba(0,0,0,.06);
+    font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif;padding-block:0 48px;padding-inline:16px}
+  *{box-sizing:border-box}
+  a{color:var(--link);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+
+  /* ---- page chrome (the mockup's own frame) ---- */
+  .intro{max-width:1240px;margin:0 auto;padding-block:28px 18px}
+  .intro h1{font-size:22px;font-weight:700;margin:0 0 6px;text-wrap:balance}
+  .intro p{margin:0;color:var(--ink-2);max-width:68ch}
+  .intro .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink-3)}
+  .intro .meta span b{color:var(--ink-2);font-weight:500}
+  .tabs{max-width:1240px;margin:0 auto 14px;display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{background:var(--card);border:1px solid var(--line-strong);border-radius:20px;padding:7px 14px;color:var(--ink-2);font-weight:500}
+  .tabs button[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+  .tabs button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+  .screen{max-width:1240px;margin:0 auto}
+  .screen[hidden]{display:none}
+  .frame{background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .browserbar{height:34px;background:#F0F0F0;border-bottom:1px solid var(--line-strong);display:flex;align-items:center;gap:8px;padding:0 12px}
+  .browserbar i{width:10px;height:10px;border-radius:50%;background:#D9D9D9;display:inline-block}
+  .browserbar .url{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:11px;color:var(--ink-3);padding:3px 10px;flex:1;max-width:420px}
+
+  /* ---- Seller Center chrome ---- */
+  .sc-top{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:10px}
+  .sc-logo{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+  .sc-logo .s{width:22px;height:22px;background:var(--orange);border-radius:5px;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+  .sc-top .grow{flex:1}
+  .sc-top .ico{width:16px;height:16px;border:1.5px solid #666;border-radius:3px}
+  .sc-top .user{display:flex;align-items:center;gap:8px;font-size:13px}
+  .sc-top .avatar{width:26px;height:26px;border-radius:50%;background:#333}
+  .sc-body{display:grid;grid-template-columns:170px 1fr;min-height:640px}
+  .sc-side{background:#fff;border-right:1px solid var(--line);padding:12px 0;font-size:12px}
+  .sc-side .grp{padding:6px 12px 4px;color:var(--ink-3);display:flex;justify-content:space-between}
+  .sc-side .grp::after{content:"⌃";font-size:10px}
+  .sc-side .it{padding:5px 12px 5px 16px;color:var(--ink-2)}
+  .sc-side .it.new{background:var(--orange-soft);color:var(--ink);font-weight:500;display:flex;justify-content:space-between;align-items:center;border-left:3px solid var(--orange);padding-left:13px}
+  .badge{background:var(--crit);color:#fff;border-radius:9px;font-size:10px;font-weight:700;padding:1px 6px;line-height:14px}
+  .sc-main{padding:14px 16px 24px;display:grid;grid-template-columns:1fr 250px;gap:14px;align-items:start}
+  @media (max-width:900px){.sc-body{grid-template-columns:1fr}.sc-side{display:none}.sc-main{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+  .card h3{margin:0;font-size:15px;font-weight:500}
+  .card .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .more{font-size:12px;color:var(--link)}
+  .ann-bar{background:var(--info-bg);border:1px solid var(--info-line);border-radius:var(--radius);padding:8px 12px;font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .kpis b{display:block;font-size:20px;color:var(--link);font-weight:500;font-variant-numeric:tabular-nums}
+  .kpis span{font-size:11px;color:var(--ink-2)}
+  .kpis .blk{color:var(--crit)!important}
+  .ghost{height:14px;background:#EFEFEF;border-radius:3px}
+  .promo{background:linear-gradient(90deg,#FFF3EF,#FFE9E2);border-radius:var(--radius);padding:16px 18px}
+  .promo b{font-size:15px}
+  .promo p{margin:2px 0 10px;font-size:12px;color:var(--ink-2)}
+  .btn{border:1px solid var(--orange);background:var(--orange);color:#fff;border-radius:3px;padding:6px 12px;font-size:12px;font-weight:500}
+  .btn.ghostb{background:#fff;color:var(--orange)}
+  .btn.link{background:none;border-color:transparent;color:var(--link);padding-left:0}
+  .side-list{font-size:12px}
+  .side-list .row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .side-list .row:last-child{border-bottom:0}
+  .side-list .row i{color:var(--orange);font-style:normal}
+  .side-list small{display:block;color:var(--ink-3);font-size:11px;margin-top:2px}
+  .perf{font-size:12px}
+  .perf b{color:var(--link);font-weight:500;display:block;margin-top:6px}
+  .perf span{color:var(--ink-3);font-size:11px}
+
+  /* ---- THE NEW CARD ---- */
+  .alerts{border:1px solid var(--crit-line);border-top:3px solid var(--crit);position:relative}
+  .alerts .hd{align-items:center;margin-bottom:12px}
+  .alerts h3{display:flex;align-items:center;gap:8px}
+  .alerts h3 .cnt{background:var(--crit);color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;font-weight:700}
+  .alerts .sub{font-size:12px;color:var(--ink-2);margin:-8px 0 12px}
+  .alist{display:flex;flex-direction:column;gap:8px}
+  .al{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--radius);border:1px solid var(--line)}
+  .al.crit{background:var(--crit-bg);border-color:var(--crit-line)}
+  .al.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+  .al.manual{background:var(--manual-bg);border-color:var(--manual-line)}
+  .sev{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;white-space:nowrap}
+  .crit .sev{background:var(--crit);color:#fff}
+  .warn .sev{background:var(--warn);color:#fff}
+  .manual .sev{background:var(--manual);color:#fff}
+  .al .t{font-weight:500;font-size:13px}
+  .al .d{font-size:12px;color:var(--ink-2);margin-top:2px}
+  .al .d b{color:var(--crit);font-weight:500}
+  .al .d .tag{display:inline-block;font-size:10px;color:var(--ink-3);border:1px solid var(--line-strong);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+  .al .cta{border:1px solid var(--orange);background:#fff;color:var(--orange);border-radius:3px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap}
+  .crit .cta{background:var(--orange);color:#fff}
+  .alerts .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--ink-3)}
+  @media (max-width:640px){.al{grid-template-columns:auto 1fr}.al .cta{grid-column:2}}
+
+  /* ---- callouts ---- */
+  .co{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--note);color:var(--note-ink);font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9);z-index:2}
+  .rel{position:relative}
+  .notes{max-width:1240px;margin:14px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:13px;color:var(--ink-2)}
+  .note .co{position:static;box-shadow:none}
+  .note b{color:var(--ink);font-weight:500;display:block;margin-bottom:2px}
+
+  /* ---- full page ---- */
+  .fp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .fp-head h2{margin:0;font-size:18px;font-weight:500}
+  .fp-head p{margin:4px 0 0;font-size:12px;color:var(--ink-2);max-width:64ch}
+  .crumb{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;border-left:4px solid var(--line-strong)}
+  .tile b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+  .tile span{font-size:11px;color:var(--ink-2)}
+  .tile.c{border-left-color:var(--crit)}.tile.c b{color:var(--crit)}
+  .tile.w{border-left-color:var(--warn)}.tile.w b{color:var(--warn)}
+  .tile.m{border-left-color:var(--manual)}.tile.m b{color:var(--manual)}
+  .tile.o{border-left-color:var(--ok)}.tile.o b{color:var(--ok)}
+  @media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px}
+  .chip{border:1px solid var(--line-strong);background:#fff;border-radius:16px;padding:4px 11px;color:var(--ink-2)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .filters .sp{flex:1}
+  .filters select{font:inherit;font-size:12px;border:1px solid var(--line-strong);border-radius:3px;padding:4px 8px;background:#fff;color:var(--ink-2)}
+  .row-al{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-left:4px solid var(--line-strong);padding:0}
+  .row-al.crit{border-left-color:var(--crit)}
+  .row-al.warn{border-left-color:var(--warn)}
+  .row-al.manual{border-left-color:var(--manual)}
+  .row-al summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+  .row-al summary::-webkit-details-marker{display:none}
+  .row-al summary .t{font-weight:500;font-size:13px}
+  .row-al summary .d{font-size:12px;color:var(--ink-2)}
+  .row-al summary .due{font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
+  .row-al summary .due b{display:block;color:var(--crit);font-weight:500}
+  .row-al summary .chev{color:var(--ink-3);font-size:12px;transition:transform .15s}
+  .row-al[open] summary .chev{transform:rotate(180deg)}
+  .row-al .body{border-top:1px solid var(--line);padding:14px 16px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-size:12px}
+  .row-al .body h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:500}
+  .row-al .body p{margin:0;color:var(--ink-2)}
+  .row-al .body .acts{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px}
+  .row-al .body .hist{font-size:11px;color:var(--ink-3)}
+  @media (max-width:760px){.row-al summary{grid-template-columns:auto 1fr}.row-al summary .due{grid-column:2;text-align:left}.row-al .body{grid-template-columns:1fr}}
+  .resolved{opacity:.75}
+  .resolved .sev{background:var(--ok-bg);color:var(--ok)}
+  .sect{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 -4px}
+
+  /* ---- app ---- */
+  .app-wrap{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start;padding:28px}
+  @media (max-width:760px){.app-wrap{grid-template-columns:1fr}}
+  .phone{width:320px;max-width:100%;background:#111;border-radius:36px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .phone .scr{background:var(--panel);border-radius:28px;overflow:hidden;min-height:600px;font-size:12px}
+  .ph-top{background:var(--orange);color:#fff;padding:14px 16px 12px;display:flex;justify-content:space-between;align-items:center}
+  .ph-top b{font-size:15px;font-weight:500}
+  .ph-alert{margin:10px 12px 0;background:var(--crit-bg);border:1px solid var(--crit-line);border-left:4px solid var(--crit);border-radius:6px;padding:10px 12px}
+  .ph-alert .h{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:13px}
+  .ph-alert .h .cnt{background:var(--crit);color:#fff;border-radius:9px;font-size:10px;padding:0 6px;font-weight:700}
+  .ph-alert ul{margin:6px 0 8px;padding-left:14px;color:var(--ink-2)}
+  .ph-alert li{margin:2px 0}
+  .ph-alert .btn{width:100%;padding:8px}
+  .ph-kpi{margin:10px 12px 0;background:#fff;border-radius:6px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .ph-kpi b{display:block;color:var(--link);font-size:16px;font-weight:500}
+  .ph-kpi span{font-size:10px;color:var(--ink-2)}
+  .ph-grid{margin:10px 12px;background:#fff;border-radius:6px;padding:12px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:10px;color:var(--ink-2)}
+  .ph-grid i{display:block;width:34px;height:34px;border-radius:8px;background:#F2F2F2;margin:0 auto 4px}
+  .ph-nav{margin-top:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0;font-size:10px;text-align:center;color:var(--ink-3)}
+  .ph-nav span:first-child{color:var(--orange)}
+  .app-notes{font-size:13px;color:var(--ink-2);max-width:60ch}
+  .app-notes h3{margin:0 0 8px;font-size:16px;font-weight:500;color:var(--ink)}
+  .app-notes p{margin:0 0 10px}
+</style>
+
+<div class="intro">
+  <h1>Alertas críticos no Seller Center — proposta de posicionamento</h1>
+  <p>Mockup de referência para o BRD <b>SPCPM-119697</b>. Dados de exemplo (loja fictícia) para ilustrar os seis tipos de alerta do escopo mais o alerta manual do Seller Ops.</p>
+  <div class="meta"><span><b>Portal:</b> Seller Center BR + Seller App</span><span><b>Solicitante:</b> Danielle Fernandes</span><span><b>Status:</b> proposta de UX, não validada com Design</span></div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="home" id="tab-home">1 · Home com card de alertas</button>
+  <button role="tab" aria-selected="false" data-tab="page" id="tab-page">2 · Página completa</button>
+  <button role="tab" aria-selected="false" data-tab="app" id="tab-app">3 · Seller App</button>
+</div>
+
+<!-- ================= SCREEN 1: HOME ================= -->
+<section class="screen" id="screen-home" role="tabpanel">
+  <div class="frame">
+    <div class="browserbar"><i></i><i></i><i></i><span class="url">seller.shopee.com.br</span></div>
+    <div class="sc-top">
+      <div class="sc-logo"><span class="s">S</span>Shopee <span style="color:var(--ink-2)">Seller Centre</span></div>
+      <div class="grow"></div>
+      <span class="ico"></span><span class="ico"></span><span class="ico"></span>
+      <div class="user"><span class="avatar"></span>mauricio ⌵</div>
+    </div>
+    <div class="sc-body">
+      <aside class="sc-side">
+        <div class="grp">Order</div>
+        <div class="it">My Orders</div><div class="it">Mass Ship</div><div class="it">Handover Centre</div><div class="it">Return/Refund/Cancel</div><div class="it">Shipping Setting</div>
+        <div class="grp">Product</div>
+        <div class="it">My Products</div><div class="it">Add New Product</div><div class="it">My Inventory</div>
+        <div class="grp">Marketing Centre</div>
+        <div class="it">Marketing Centre</div><div class="it">Shopee Ads</div><div class="it">Vouchers</div><div class="it">Campaign</div>
+        <div class="grp">Finance</div>
+        <div class="it">My Balance</div><div class="it">My Income</div><div class="it">Bank Accounts</div>
+        <div class="grp">Data</div>
+        <div class="it">Business Insights</div><div class="it">Account Health</div>
+        <div class="grp">Shop</div>
+        <div class="it">Shop Information</div><div class="it">Shop Decoration</div><div class="it">Shop Setting</div>
+        <div class="it new rel">Alertas Críticos <span class="badge">4</span><span class="co" style="right:-11px;top:-6px">D</span></div>
+        <div class="it">Appeal Management</div>
+      </aside>
+
+      <div class="sc-main">
+        <div class="col">
+          <div class="ann-bar"><span>🔈 A Shopee iniciará a cobrança de comissão sobre vendas a partir de 01/02/2021. Saiba mais clicando aqui!</span><span>✕</span></div>
+
+          <!-- NEW CARD -->
+          <div class="card alerts rel">
+            <span class="co" style="left:-11px;top:-11px">A</span>
+            <div class="hd">
+              <h3>Ações necessárias para evitar bloqueio <span class="cnt">4</span></h3>
+              <a class="more" href="#">Ver todas ›</a>
+            </div>
+            <p class="sub">Pendências que dependem da sua ação. Enquanto não forem resolvidas, podem bloquear pedidos ou suspender a conta.</p>
+            <div class="alist">
+              <div class="al crit rel">
+                <span class="co" style="left:-11px;top:50%;margin-top:-11px">B</span>
+                <span class="sev">Crítico</span>
+                <div>
+                  <div class="t">Emissão de NF-e falhando — <b style="color:var(--crit)">12 pedidos bloqueados</b></div>
+                  <div class="d"><span class="tag">Fiscal</span>Emissor configurado no CNPJ antigo (12.345.678/0001-90). Pedidos sem nota são cancelados automaticamente <b>em 2 dias</b>.</div>
+                </div>
+                <button class="cta">Reconfigurar emissor</button>
+              </div>
+              <div class="al crit">
+                <span class="sev">Crítico</span>
+                <div>
+                  <div class="t">Certificado digital expira em 5 dias</div>
+                  <div class="d"><span class="tag">Fiscal</span>Válido até 26/09/2026. Após a expiração, nenhuma NF-e será emitida e o envio de pedidos será bloqueado.</div>
+                </div>
+                <button class="cta">Renovar certificado</button>
+              </div>
+              <div class="al warn">
+                <span class="sev">Atenção</span>
+                <div>
+                  <div class="t">Estado da Inscrição Estadual diverge do endereço de coleta</div>
+                  <div class="d"><span class="tag">Cadastro</span>IE registrada em SP; endereço de coleta em Belo Horizonte, MG. A divergência gera rejeição da NF-e pela SEFAZ.</div>
+                </div>
+                <button class="cta">Corrigir endereço</button>
+              </div>
+              <div class="al manual rel">
+                <span class="co" style="left:-11px;top:50%;margin-top:-11px">C</span>
+                <span class="sev">Aviso Shopee</span>
+                <div>
+                  <div class="t">Novas regras de CEP para Belo Horizonte a partir de 01/10</div>
+                  <div class="d"><span class="tag">Logística</span>Pedidos com CEP fora da nova faixa municipal serão recusados na coleta. Confira o CEP cadastrado.</div>
+                </div>
+                <button class="cta">Saiba mais</button>
+              </div>
+            </div>
+            <div class="ft"><span>Atualizado há 12 min · Alertas somem automaticamente quando a pendência é resolvida.</span><a href="#">Histórico de alertas</a></div>
+          </div>
+
+          <div class="card rel">
+            <span class="co" style="left:-11px;top:-11px">E</span>
+            <div class="kpis">
+              <div><b>0</b><span>To-Process Shipment</span></div>
+              <div><b class="blk">12</b><span>Bloqueados sem NF-e</span></div>
+              <div><b>6</b><span>Return/Refund/Cancel</span></div>
+              <div><b>5</b><span>Banned / Deboosted</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd"><h3>Business Insights</h3><a class="more" href="#">More ›</a></div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;font-size:12px;color:var(--ink-2)">
+              <div>Sales<br><b style="font-size:17px;color:var(--ink)">R$ 212,3 mil</b><br><span style="color:var(--ok)">▲ 135%</span></div>
+              <div>Visitors<br><b style="font-size:17px;color:var(--ink)">—</b></div>
+              <div>Product Clicks<br><b style="font-size:17px;color:var(--ink)">—</b></div>
+              <div>Orders<br><b style="font-size:17px;color:var(--ink)">1.041</b><br><span style="color:var(--ok)">▲ 32%</span></div>
+              <div>Conversion<br><b style="font-size:17px;color:var(--ink)">—</b></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd"><h3>Fulfilled By Shopee</h3></div>
+            <div class="promo"><b>Até 20% mais pedidos com Fulfilled by Shopee</b><p>Cresça seu negócio com facilidade usando o FBS.</p><button class="btn">Join Now</button></div>
+          </div>
+          <div class="card">
+            <div class="hd"><h3>Shopee Ads</h3><a class="more" href="#">More ›</a></div>
+            <div class="ghost" style="width:60%"></div><div class="ghost" style="width:85%;margin-top:8px"></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card perf">
+            <h3>Shop Performance</h3>
+            <b>Excellent</b><span>All metrics are meeting the targets</span>
+          </div>
+          <div class="card side-list rel">
+            <span class="co" style="left:-11px;top:-11px">F</span>
+            <div class="hd"><h3>Announcements</h3><a class="more" href="#">More ›</a></div>
+            <div class="row"><i>🔥</i><div>Agências dos Correios<small>Ressaltamos que não é possível realizar postagens em localidades diferentes da cadastrada no aplicativo.</small><small>12 Jan 2021</small></div></div>
+            <div class="row"><i>🔥</i><div>Vini Feltrin has finished the ENTRY TASK<small>21 Jul 2021</small></div></div>
+          </div>
+          <div class="card"><div class="hd"><h3>SPayLater 0% Xtra</h3><a class="more" href="#">More ›</a></div><div class="ghost" style="height:70px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note"><span class="co">A</span><div><b>Card no topo da coluna central</b>Único ponto que 100% dos sellers passam ao logar. Fica abaixo do banner informativo (dismissível) e acima dos KPIs. Só é renderizado quando há pelo menos uma pendência; seller saudável não vê nada.</div></div>
+    <div class="note"><span class="co">B</span><div><b>Linha = causa + consequência + prazo + CTA</b>Cada alerta responde às três perguntas do BRD: o que está errado, por que, e o que fazer. O CTA leva direto à tela de resolução (emissor, certificado, endereço), não a uma FAQ.</div></div>
+    <div class="note"><span class="co">C</span><div><b>Aviso manual do Seller Ops</b>Mesmo card, selo roxo "Aviso Shopee" para diferenciar do alerta gerado por sistema. Limite sugerido de 1 aviso manual por vez no card da home; os demais ficam na página completa.</div></div>
+    <div class="note"><span class="co">D</span><div><b>Entrada no menu em Shop, com badge</b>Vizinho de Shop Information, Shop Setting e Appeal Management, onde as pendências são resolvidas. Evita diluir Account Health, que hoje é métrica de performance.</div></div>
+    <div class="note"><span class="co">E</span><div><b>KPI "Bloqueados sem NF-e"</b>Contador em vermelho na faixa de KPIs, ligado ao alerta crítico. O seller que só olha os números do dia também é alcançado.</div></div>
+    <div class="note"><span class="co">F</span><div><b>Announcements permanece informativo</b>Não usar Announcements para pendências: é dismissível, cronológico e sem CTA. O card novo é persistente enquanto a pendência existir.</div></div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 2: FULL PAGE ================= -->
+<section class="screen" id="screen-page" role="tabpanel" hidden>
+  <div class="frame">
+    <div class="browserbar"><i></i><i></i><i></i><span class="url">seller.shopee.com.br/portal/critical-alerts</span></div>
+    <div class="sc-top">
+      <div class="sc-logo"><span class="s">S</span>Shopee <span style="color:var(--ink-2)">Seller Centre</span></div>
+      <div class="grow"></div>
+      <span class="ico"></span><span class="ico"></span><span class="ico"></span>
+      <div class="user"><span class="avatar"></span>mauricio ⌵</div>
+    </div>
+    <div class="sc-body">
+      <aside class="sc-side">
+        <div class="grp">Order</div>
+        <div class="it">My Orders</div><div class="it">Mass Ship</div><div class="it">Handover Centre</div>
+        <div class="grp">Product</div>
+        <div class="it">My Products</div><div class="it">My Inventory</div>
+        <div class="grp">Finance</div>
+        <div class="it">My Balance</div><div class="it">My Income</div>
+        <div class="grp">Data</div>
+        <div class="it">Business Insights</div><div class="it">Account Health</div>
+        <div class="grp">Shop</div>
+        <div class="it">Shop Information</div><div class="it">Shop Decoration</div><div class="it">Shop Setting</div>
+        <div class="it new">Alertas Críticos <span class="badge">4</span></div>
+        <div class="it">Appeal Management</div>
+      </aside>
+
+      <div class="sc-main" style="grid-template-columns:1fr">
+        <div class="col">
+          <div>
+            <div class="crumb">Shop › Alertas Críticos</div>
+            <div class="fp-head">
+              <div>
+                <h2>Alertas Críticos</h2>
+                <p>Pendências que dependem da sua ação para evitar bloqueio de pedidos, cancelamentos ou suspensão da conta. Cada alerta mostra a causa e o caminho para resolver.</p>
+              </div>
+              <button class="btn ghostb">Ver histórico (30 dias)</button>
+            </div>
+          </div>
+
+          <div class="tiles">
+            <div class="tile c"><b>2</b><span>Críticos — bloqueiam pedidos</span></div>
+            <div class="tile w"><b>1</b><span>Atenção — corrigir em breve</span></div>
+            <div class="tile m"><b>1</b><span>Avisos da Shopee</span></div>
+            <div class="tile o"><b>3</b><span>Resolvidos nos últimos 30 dias</span></div>
+          </div>
+
+          <div class="filters">
+            <span class="chip on">Todos (4)</span><span class="chip">Fiscal (2)</span><span class="chip">Cadastro (1)</span><span class="chip">Logística (1)</span>
+            <span class="sp"></span>
+            <label for="ord" style="color:var(--ink-3)">Ordenar</label>
+            <select id="ord"><option>Mais urgente primeiro</option><option>Mais recente</option><option>Por categoria</option></select>
+          </div>
+
+          <p class="sect">Pendentes</p>
+
+          <details class="row-al crit" open>
+            <summary>
+              <span class="sev" style="background:var(--crit);color:#fff">Crítico</span>
+              <div><div class="t">Emissão de NF-e falhando — 12 pedidos bloqueados</div><div class="d">Fiscal · Emissor Shopee · Detectado em 19/09/2026</div></div>
+              <div class="due"><b>Cancelamento em 2 dias</b>23/09/2026</div>
+              <span class="chev">⌵</span>
+            </summary>
+            <div class="body">
+              <div><h4>O que está acontecendo</h4><p>As notas dos pedidos 2509ABC…, 2509DEF… e outros 10 estão sendo rejeitadas pela SEFAZ com o erro 233 — CNPJ do emitente inválido.</p></div>
+              <div><h4>Causa</h4><p>Sua loja migrou de CPF para CNPJ em 12/09/2026, mas o emissor de notas ainda está configurado com os dados antigos.</p></div>
+              <div><h4>Como resolver</h4><p>Atualize o emissor com o novo CNPJ 12.345.678/0001-90 e o certificado digital vinculado a ele. As notas pendentes são reemitidas automaticamente em até 1 hora.</p></div>
+              <div class="acts"><button class="btn">Reconfigurar emissor</button><button class="btn link">Ver os 12 pedidos</button><button class="btn link">Ajuda: migração CPF → CNPJ</button><span class="hist" style="margin-left:auto">E-mail enviado em 19/09 e 21/09 · não aberto</span></div>
+            </div>
+          </details>
+
+          <details class="row-al crit">
+            <summary>
+              <span class="sev" style="background:var(--crit);color:#fff">Crítico</span>
+              <div><div class="t">Certificado digital expira em 5 dias</div><div class="d">Fiscal · Certificado A1 · Emitido por Certisign</div></div>
+              <div class="due"><b>Expira 26/09/2026</b>Bloqueio total de emissão</div>
+              <span class="chev">⌵</span>
+            </summary>
+            <div class="body">
+              <div><h4>O que está acontecendo</h4><p>O certificado A1 usado para assinar suas NF-e vence em 26/09. Após essa data nenhuma nota é emitida e todos os pedidos ficam retidos.</p></div>
+              <div><h4>Causa</h4><p>Certificados A1 têm validade de 1 ano. O seu foi instalado em 26/09/2025.</p></div>
+              <div><h4>Como resolver</h4><p>Renove o certificado com a certificadora e faça o upload do novo arquivo .pfx com a senha. A troca não interrompe pedidos em andamento.</p></div>
+              <div class="acts"><button class="btn">Renovar certificado</button><button class="btn link">Como renovar um certificado A1</button></div>
+            </div>
+          </details>
+
+          <details class="row-al warn">
+            <summary>
+              <span class="sev" style="background:var(--warn);color:#fff">Atenção</span>
+              <div><div class="t">Estado da Inscrição Estadual diverge do endereço de coleta</div><div class="d">Cadastro · IE 123.456.789.012 (SP) × Coleta em Belo Horizonte, MG</div></div>
+              <div class="due">Sem prazo fixo<br>Rejeições intermitentes</div>
+              <span class="chev">⌵</span>
+            </summary>
+            <div class="body">
+              <div><h4>O que está acontecendo</h4><p>Notas com destino interestadual estão sendo rejeitadas quando a UF do emitente não coincide com a UF de origem da mercadoria.</p></div>
+              <div><h4>Causa</h4><p>Endereço de coleta alterado em 02/09/2026 para MG, mas a IE cadastrada continua a de SP.</p></div>
+              <div><h4>Como resolver</h4><p>Atualize a IE para a inscrição de MG ou volte o endereço de coleta para o estabelecimento de SP.</p></div>
+              <div class="acts"><button class="btn ghostb">Corrigir endereço</button><button class="btn link">Atualizar Inscrição Estadual</button></div>
+            </div>
+          </details>
+
+          <details class="row-al manual">
+            <summary>
+              <span class="sev" style="background:var(--manual);color:#fff">Aviso Shopee</span>
+              <div><div class="t">Novas regras de CEP para Belo Horizonte a partir de 01/10</div><div class="d">Logística · Publicado pelo Seller Ops BR em 20/09/2026 · Exibido até 15/10/2026</div></div>
+              <div class="due">Vigência 01/10/2026</div>
+              <span class="chev">⌵</span>
+            </summary>
+            <div class="body">
+              <div style="grid-column:1/-1"><h4>Mensagem</h4><p>Os Correios atualizaram as faixas de CEP do município de Belo Horizonte. Pedidos com CEP de origem fora da nova faixa serão recusados na coleta a partir de 01/10. Verifique se o CEP cadastrado no seu endereço de coleta (30130-010) continua válido.</p></div>
+              <div class="acts"><button class="btn ghostb">Verificar CEP cadastrado</button><button class="btn link">Ver comunicado completo</button><button class="btn link">Marcar como lido</button></div>
+            </div>
+          </details>
+
+          <p class="sect">Resolvidos recentemente</p>
+          <details class="row-al resolved">
+            <summary>
+              <span class="sev">Resolvido</span>
+              <div><div class="t">Migração de CPF para CNPJ concluída</div><div class="d">Cadastro · Resolvido em 12/09/2026</div></div>
+              <div class="due">—</div><span class="chev">⌵</span>
+            </summary>
+            <div class="body"><div style="grid-column:1/-1"><p>Migração obrigatória concluída dentro do prazo. Gerou a pendência de reconfiguração do emissor listada acima.</p></div></div>
+          </details>
+          <details class="row-al resolved">
+            <summary>
+              <span class="sev">Resolvido</span>
+              <div><div class="t">CEP de coleta inválido</div><div class="d">Logística · Resolvido em 28/08/2026</div></div>
+              <div class="due">—</div><span class="chev">⌵</span>
+            </summary>
+            <div class="body"><div style="grid-column:1/-1"><p>CEP 30130-000 corrigido para 30130-010.</p></div></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note"><span class="co">1</span><div><b>Resumo antes do detalhe</b>Quatro tiles por severidade dão o estado geral em um olhar; o tile de "Resolvidos" mostra ao seller que o sistema funciona e limpa sozinho.</div></div>
+    <div class="note"><span class="co">2</span><div><b>Ordenação por urgência, filtro por categoria</b>Fiscal, Cadastro e Logística espelham os três grupos do BRD (3.2.1). Prazo e consequência na coluna da direita, sempre com data absoluta.</div></div>
+    <div class="note"><span class="co">3</span><div><b>Estrutura fixa: acontecendo / causa / como resolver</b>Cada alerta expandido segue o mesmo esqueleto, o que facilita o Ops preencher os manuais e o seller aprender a ler.</div></div>
+    <div class="note"><span class="co">4</span><div><b>Rastro de comunicação</b>"E-mail enviado em 19/09 e 21/09 · não aberto" evidencia para o seller (e para o CS) que o aviso foi dado, reduzindo contestação.</div></div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 3: APP ================= -->
+<section class="screen" id="screen-app" role="tabpanel" hidden>
+  <div class="frame">
+    <div class="app-wrap">
+      <div class="phone"><div class="scr" style="display:flex;flex-direction:column">
+        <div class="ph-top"><b>Minha Loja</b><span>🔔</span></div>
+        <div class="ph-alert">
+          <div class="h"><span>⚠ Ações necessárias</span><span class="cnt">4</span></div>
+          <ul>
+            <li><b>12 pedidos bloqueados</b> — NF-e falhando</li>
+            <li>Certificado digital expira em 5 dias</li>
+            <li>+2 pendências</li>
+          </ul>
+          <button class="btn">Resolver agora</button>
+        </div>
+        <div class="ph-kpi">
+          <div><b>0</b><span>A enviar</span></div>
+          <div><b style="color:var(--crit)">12</b><span>Bloqueados</span></div>
+          <div><b>6</b><span>Devolução</span></div>
+          <div><b>5</b><span>Banidos</span></div>
+        </div>
+        <div class="ph-grid">
+          <div><i></i>Pedidos</div><div><i></i>Produtos</div><div><i></i>Marketing</div><div><i></i>Finanças</div>
+          <div><i></i>Chat</div><div><i></i>Dados</div><div><i></i>Loja</div><div><i></i>Mais</div>
+        </div>
+        <div class="ph-nav"><span>Início</span><span>Pedidos</span><span>Chat</span><span>Eu</span></div>
+      </div></div>
+      <div class="app-notes">
+        <h3>Seller App: banner fixo no topo da home</h3>
+        <p>No app não há coluna lateral nem menu visível, então o banner assume o papel do card. Ocupa a primeira posição abaixo do cabeçalho, com as duas pendências mais graves e o total.</p>
+        <p>Mesma regra da web: só aparece quando existe pendência, não é dismissível enquanto houver alerta crítico, e o botão único "Resolver agora" abre a lista completa dentro do app.</p>
+        <p>Complementar com push notification no momento em que um alerta crítico é criado, com deep link para a pendência específica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var tabs=document.querySelectorAll('.tabs [role=tab]');
+    var screens={home:document.getElementById('screen-home'),page:document.getElementById('screen-page'),app:document.getElementById('screen-app')};
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      t.setAttribute('aria-selected','true');
+      Object.keys(screens).forEach(function(k){screens[k].hidden=(k!==t.dataset.tab)});
+    })});
+  })();
+</script>

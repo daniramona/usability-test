@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @font-face{font-family:"Roboto Local";src:url("assets/Roboto-Variable.ttf") format("truetype");font-weight:100 900;font-stretch:75% 100%;font-style:normal;font-display:swap}
+  @font-face{font-family:"Roboto Local";src:url("assets/Roboto-Italic-Variable.ttf") format("truetype");font-weight:100 900;font-stretch:75% 100%;font-style:italic;font-display:swap}
+  :root{--shopee-font-family:"Roboto Local","PingFang SC","Helvetica Neue",Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="assets/colors_and_type.css">
+<style>
+  body{margin:0;background:var(--shopee-color-bg-layout);color:var(--shopee-color-text);font:14px/1.45 "Roboto Local",Roboto,"PingFang SC","Helvetica Neue",Arial,sans-serif;padding:0}
+  a{color:var(--shopee-color-info);text-decoration:none}
+  a:hover{color:var(--shopee-color-info);text-decoration:underline}
+  button{font-family:inherit}
+  .tip-wrap{position:relative;display:inline-block;vertical-align:middle}
+  .tip-wrap .tip-box{display:none;position:absolute;left:100%;top:-4px;padding-left:8px;z-index:50}
+  .tip-wrap:hover .tip-box{display:block}
+  .tip-wrap.tip-left .tip-box{left:auto;right:100%;padding-left:0;padding-right:8px}
+  .tip-wrap.tip-in{position:static}
+  .tip-wrap.tip-in .tip-box{left:20px;right:20px;top:100%;padding:4px 0 0}
+  .dicas-scroll{scrollbar-width:thin;scrollbar-color:#C8C8C8 transparent}
+  .dicas-scroll::-webkit-scrollbar{width:4px}
+  .dicas-scroll::-webkit-scrollbar-track{background:transparent}
+  .menu-grp>summary::-webkit-details-marker{display:none}
+  .menu-grp>summary::marker{content:""}
+  .menu-grp>summary svg{transition:transform .15s}
+  .menu-grp:not([open])>summary svg{transform:rotate(180deg)}
+  .dicas-scroll::-webkit-scrollbar-thumb{background:#C8C8C8;border-radius:2px}
+</style>
+</helmet>
+
+<section data-screen-label="SC_Home_Page_Reg_2">
+  <div>
+    <div style="min-width:1100px">
+    <div style="position:sticky;top:0;z-index:10;height:56px;background:#fff;border-bottom:1px solid var(--shopee-color-border);display:flex;align-items:center;padding:0 16px;gap:8px">
+      <a href="SC_Home_Page_Reg.html" aria-label="Ir para Home" style="display:block;line-height:0"><img src="assets/shopee-logo-completo.png" alt="Shopee" style="width:97px;height:30px;display:block"></a>
+      <span style="color:var(--shopee-color-text);font-size:16px;font-weight:400;margin-left:2px;position:relative;top:3.5px" data-om-label="Central do Vendedor">Central do Vendedor</span>
+      <span style="flex:1"></span>
+      <span style="color:var(--shopee-color-text-secondary);display:inline-flex;padding:6px"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.507 9.008a.5.5 0 0 1 .492.41l.008.09v4a.5.5 0 0 1-.41.493l-.09.008H1.5a.5.5 0 0 1-.492-.41L1 13.509v-4a.5.5 0 0 1 .992-.09l.008.09v3.5h12.007v-3.5a.5.5 0 0 1 .5-.5M8 2c.258 0 .467.209.467.467V9.6l1.998-2.333a.472.472 0 0 1 .666.667l-2.797 3.263-.017.008a.47.47 0 0 1-.217.113l-.088.011a.46.46 0 0 1-.347-.132L4.868 7.935a.471.471 0 0 1 .666-.667l2 2.333V2.467C7.533 2.209 7.741 2 8 2"></path></svg></span>
+      <span style="color:var(--shopee-color-text-secondary);display:inline-flex;padding:6px"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 1h-4v4h4zM7 9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 1H3v4h4zm7-8a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm0 1h-4v4h4zM7 2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm0 1H3v4h4z"></path></svg></span>
+      <span style="color:var(--shopee-color-text-secondary);display:inline-flex;padding:6px"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.507 2c.575 0 1.367.44 2.01.867C9.61 2.258 10.162 2 10.523 2h3.481a1 1 0 0 1 1 1v9.92a1 1 0 0 1-1 1h-3.495c-.337 0-1.57.87-1.997.87s-1.592-.87-2-.87H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7.496 1h-3.481c-.128 0-.767.316-1.522.743v9.782s.59-.317.835-.426c.246-.109.437-.163.672-.163h3.496zM6.507 3H3v9.921l3.6.002c.286.01.483.076.919.305l.481.259V3.723C7.335 3.283 6.743 3 6.507 3"></path></svg></span>
+      <div style="position:relative;margin-left:8px"><div onClick="{{ toggleMenu }}" role="button" style="display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none"><img src="assets/avatar-usuario.png" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover"><span style="font-size:14px;color:var(--shopee-color-text);display:inline-flex;align-items:center;gap:2px"><span>Minha Loja</span><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="{{ chevronStyle }}"><path d="M7.573 9.35 5.153 7.08A.625.625 0 0 1 5.58 6h4.84a.625.625 0 0 1 .427 1.081l-2.42 2.268a.625.625 0 0 1-.854 0"></path></svg></span></div><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeMenu }}" style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:1"></div><div style="position:absolute;right:0;top:46px;z-index:2;width:290px;box-sizing:border-box;background:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.16);padding:24px 24px 12px"><div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--shopee-color-border)"><img src="assets/avatar-usuario.png" alt="" style="width:80px;height:80px;border-radius:50%;object-fit:cover"><div style="font-size: 16px; line-height: 28px; font-weight: 500; color: var(--shopee-color-text)">Minha Loja</div></div><div style="padding:8px 0 4px;border-bottom:1px solid var(--shopee-color-border)"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;font-size:18px;line-height:26px;color:var(--shopee-color-text);cursor:pointer" style-hover="color:var(--shopee-color-primary)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--shopee-color-text-secondary)"><path d="M4 10v9h16v-9"></path><path d="M3 10l1.6-5.5h14.8L21 10c0 1.4-1.1 2.5-2.5 2.5S16 11.4 16 10c0 1.4-1.1 2.5-2.5 2.5S11 11.4 11 10c0 1.4-1.1 2.5-2.5 2.5S6 11.4 6 10c0 1.4-1.1 2.5-2.5 2.5"></path><path d="M10 19v-4h4v4"></path></svg><span style="flex: 1; font-size: 14px">Perfil da loja</span></div><div style="display:flex;align-items:center;gap:12px;padding:10px 0;font-size:18px;line-height:26px;color:var(--shopee-color-text);cursor:pointer" style-hover="color:var(--shopee-color-primary)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--shopee-color-text-secondary)"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span style="flex: 1; font-size: 14px">Configurações da loja</span></div><div style="display:flex;align-items:center;gap:12px;padding:10px 0;font-size:18px;line-height:26px;color:var(--shopee-color-text);cursor:pointer" style-hover="color:var(--shopee-color-primary)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--shopee-color-text-secondary)"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.500 5.500 12 3z"></path></svg><span style="flex: 1; font-size: 14px">Português</span><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="flex-shrink:0;color:var(--shopee-color-text)"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></div></div><div style="padding-top:4px"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;font-size:18px;line-height:26px;color:var(--shopee-color-text);cursor:pointer" style-hover="color:var(--shopee-color-primary)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:var(--shopee-color-text-secondary)"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"></path><path d="M15 8l4 4-4 4"></path><path d="M19 12H9"></path></svg><span style="flex: 1; font-size: 14px">Sair</span></div></div></div></sc-if></div>
+    </div>
+    <div style="display:grid;grid-template-columns:222px minmax(0,1fr)">
+      <aside style="background:#fff;padding:24px 0;align-self:start;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;box-sizing:border-box">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+          <div>
+            <div onClick="{{ g.toggle }}" role="button" style="{{ g.headStyle }}"><span>{{ g.title }}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="{{ g.arrowStyle }}"><path d="m7.573 6.401-2.42 2.268A.625.625 0 0 0 5.58 9.75h4.84a.625.625 0 0 0 .427-1.08L8.427 6.4a.625.625 0 0 0-.854 0"></path></svg></div>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
+                <sc-if value="{{ it.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ it.href }}" style="display:block;padding:4px 20px 4px 32px;color:var(--shopee-color-primary);font-weight:700;font-size:14px;line-height:20px" style-hover="text-decoration:none">{{ it.label }}</a></sc-if>
+                <sc-if value="{{ it.isPlain }}" hint-placeholder-val="{{ true }}"><div style="padding:4px 20px 4px 32px;color:var(--shopee-color-text);font-size:14px;line-height:20px;cursor:pointer" style-hover="color:var(--shopee-color-primary)">{{ it.label }}</div></sc-if>
+              </sc-for>
+            </sc-if>
+          </div>
+        </sc-for>
+      </aside>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:start">
+      <div style="padding:16px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:16px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:16px 8px">
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:8px">
+              <div><b style="display:block;font-size:20px;line-height:28px;color:var(--shopee-color-info);font-weight:500">24</b><span style="font-size:12px;line-height:16px;color:var(--shopee-color-text)">Envios a Processar</span></div>
+              <div><b style="display:block;font-size:20px;line-height:28px;color:var(--shopee-color-info);font-weight:500">332</b><span style="font-size:12px;line-height:16px;color:var(--shopee-color-text)">Envios Processados</span></div>
+              <div><b style="display:block;font-size:20px;line-height:28px;color:var(--shopee-color-info);font-weight:500">99</b><span style="font-size:12px;line-height:16px;color:var(--shopee-color-text)">Devolução/Reembolso/Cancelamento</span></div>
+              <div><b style="display:block;font-size:20px;line-height:28px;color:var(--shopee-color-info);font-weight:500">332</b><span style="font-size:12px;line-height:16px;color:var(--shopee-color-text)">Produtos banidos/limitados</span></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px">
+              <h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">Informações Gerenciais<span style="font-size: 12px; line-height: 16px; font-weight: 400; color: var(--shopee-color-text-tertiary)">Atualizado até GMT-3 10:00(Variação diária (vs. dia anterior)</span></h3>
+              <a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px;flex-shrink:0">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a>
+            </div>
+            <div style="border:1px solid var(--shopee-color-border-secondary);border-radius:4px;padding:16px 12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+              <div><div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">Vendas <span style="display:inline-block;width:12px;height:12px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:8px;line-height:10px;text-align:center;vertical-align:middle">?</span></div><div style="font-size:20px;line-height:28px;font-weight:500;margin-top:4px">R$25</div><div style="font-size:14px;line-height:20px;color:var(--shopee-color-metric-negative);margin-top:4px">▼ 88,74%</div></div>
+              <div><div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">Visitantes <span style="display:inline-block;width:12px;height:12px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:8px;line-height:10px;text-align:center;vertical-align:middle">?</span></div><div style="font-size:20px;line-height:28px;font-weight:500;margin-top:4px">66</div><div style="font-size:14px;line-height:20px;color:var(--shopee-color-success);margin-top:4px">▲ 26,92%</div></div>
+              <div><div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">Cliques no Produto <span style="display:inline-block;width:12px;height:12px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:8px;line-height:10px;text-align:center;vertical-align:middle">?</span></div><div style="font-size:20px;line-height:28px;font-weight:500;margin-top:4px">104</div><div style="font-size:14px;line-height:20px;color:var(--shopee-color-success);margin-top:4px">▲ 33,33%</div></div>
+              <div><div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">Pedidos <span style="display:inline-block;width:12px;height:12px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:8px;line-height:10px;text-align:center;vertical-align:middle">?</span></div><div style="font-size:20px;line-height:28px;font-weight:500;margin-top:4px">1</div><div style="font-size:14px;line-height:20px;color:var(--shopee-color-metric-negative);margin-top:4px">▼ 50,00%</div></div>
+              <div><div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">Taxa de Conversão de Pedidos <span style="display:inline-block;width:12px;height:12px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:8px;line-height:10px;text-align:center;vertical-align:middle">?</span></div><div style="font-size:20px;line-height:28px;font-weight:500;margin-top:4px">0,96%</div><div style="font-size:14px;line-height:20px;color:var(--shopee-color-metric-negative);margin-top:4px">▼ 1,60%</div></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500;display:flex;align-items:center;gap:8px">Shopee Ads<span style="display:inline-block;width:16px;height:16px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:10px;line-height:14px;text-align:center;font-weight:400">?</span></h3>
+              <a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a>
+            </div>
+            <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:20px;font-size:14px;line-height:20px">
+              <span style="display:inline-flex;align-items:center;gap:8px">Saldo <b style="font-size:20px;line-height:28px;font-weight:500;color:var(--shopee-color-metric-negative)">R$0,00</b><span style="width:14px;height:14px;border-radius:50%;background:var(--shopee-color-error);color:#fff;font-size:10px;line-height:14px;text-align:center;font-weight:700">!</span><a href="#" style="font-size:16px;display:inline-flex;align-items:center;gap:2px">Recarga<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a></span>
+              <span style="width:1px;height:28px;background:var(--shopee-color-split)"></span>
+              <span style="display:inline-flex;align-items:center;gap:8px">Vendas <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:9px;line-height:12px;text-align:center">?</span><b style="font-size:20px;line-height:28px;font-weight:500">R$0,00</b><span style="font-size:12px;color:var(--shopee-color-text-secondary)">- 0.00%</span></span>
+              <span style="display:inline-flex;align-items:center;gap:8px">ROAS <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;color:var(--shopee-color-text-tertiary);font-size:9px;line-height:12px;text-align:center">?</span><b style="font-size:20px;line-height:28px;font-weight:500">0,00</b><span style="font-size:12px;color:var(--shopee-color-text-secondary)">- 0.00%</span></span>
+            </div>
+            <div style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;min-height:132px;box-sizing:border-box">
+                <div style="display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px"><span style="width:28px;height:28px;border-radius:50%;background:#FDE8E8;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c.4 0 .8.2 1 .6l6 10.4c.4.7-.1 1.5-.9 1.5H1.9c-.8 0-1.3-.8-.9-1.5L7 2.1c.2-.4.6-.6 1-.6z" fill="#EE2C4A"></path><rect x="7.25" y="5.5" width="1.5" height="4" rx=".75" fill="#fff"></rect><circle cx="8" cy="11.5" r=".9" fill="#fff"></circle></svg></span><span style="font-size: 14px; font-weight: 500">Sem saldo! Os anúncios foram interrompidos</span></div>
+                <div style="font-size: 12px; line-height: 20px; color: var(--shopee-color-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Seu saldo de anúncios acabou e seus anúncios pararam de ser exibidos. Recarregue imediatamente para retomar a veiculação de seus anúncios.</div>
+                <div style="margin-top:auto;display:flex;justify-content:flex-end"><button style="border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 16px;font-size:14px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Recarga</button></div>
+              </div>
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;min-height:132px;box-sizing:border-box;min-width:0">
+                <div style="display:flex;align-items:center;gap:8px;font-size:16px;line-height:24px;min-width:0"><span style="width:28px;height:28px;border-radius:50%;background:#FDE8E4;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4.5V4a3 3 0 0 1 6 0v.5" fill="none" stroke="#EE4D2D" stroke-width="1.5" stroke-linecap="round"></path><path d="M3.2 4.5h11.6c.5 0 .9.4.9.9l-.6 9.4c0 .7-.6 1.2-1.3 1.2H4.2c-.7 0-1.3-.5-1.3-1.2l-.6-9.4c0-.5.4-.9.9-.9z" fill="#EE4D2D"></path><path d="m6.3 10.2 2 2 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 500">Promova Novos Produtos com uma <span style="color:var(--shopee-color-primary)">Impulsão Exclusiva</span></span></div>
+                <div style="display:flex;gap:16px;align-items:flex-end">
+                  <img src="assets/ventilador.png" alt="Ventilador" style="width:48px;height:48px;border-radius:2px;object-fit:cover;flex-shrink:0;margin-left:8px">
+                  <div style="flex:1;min-width:0;font-size:12px;line-height:18px;color:var(--shopee-color-text-tertiary)"><div style="color:var(--shopee-color-text);font-size:14px">Ventilador<br></div><div>Orçamento: <span style="color:var(--shopee-color-text)">Ilimitado</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--shopee-color-text-tertiary)" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><path d="M10.8 2.2l3 3-8.6 8.6-3.6.6.6-3.6z"></path><path d="M9.3 3.7l3 3"></path></svg></div><div>Meta de ROAS Etapa 1: <span style="color:var(--shopee-color-text)">2.9 ~ 7.7</span></div><div>Meta de ROAS Etapa 2: <span style="color:var(--shopee-color-text)">4.8 ~ 7.7</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--shopee-color-text-tertiary)" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><path d="M10.8 2.2l3 3-8.6 8.6-3.6.6.6-3.6z"></path><path d="M9.3 3.7l3 3"></path></svg></div></div>
+                  <div style="display:flex;gap:8px;flex-shrink:0"><button aria-label="Aceitar" style="width:32px;height:32px;border:1px solid #26AA99;background:#E8F7F5;color:#26AA99;border-radius:4px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"></path></svg></button><button aria-label="Dispensar" style="width:32px;height:32px;border:1px solid #EE4D2D;background:#fff;color:#EE4D2D;border-radius:4px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"></path></svg></button></div>
+                </div>
+              </div>
+              <button aria-label="Próximo" style="position:absolute;right:-12px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid var(--shopee-color-border);background:#fff;box-shadow:var(--shopee-shadow-sm);padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--shopee-color-text);cursor:pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch">
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px;display:flex;flex-direction:column;gap:16px;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500">Afiliados do Vendedor</h3><a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a></div>
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px;line-height:20px;color:var(--shopee-color-text-secondary)">
+                <div>Vendas <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;font-weight:500;color:var(--shopee-color-text);margin-top:8px">R$0</div></div>
+                <div style="min-width:0"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Novos compra… <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span></span><div style="font-size:16px;line-height:24px;font-weight:500;color:var(--shopee-color-text);margin-top:8px">0</div></div>
+                <div>ROI <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;font-weight:500;color:var(--shopee-color-text);margin-top:8px">--</div></div>
+              </div>
+              <div style="position:relative;border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;flex:1;min-height:180px;overflow:hidden;background:linear-gradient(180deg,#fff 40%,var(--shopee-color-primary-bg) 100%)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                  <div style="font-size:16px;line-height:24px;font-weight:500;max-width:190px">Explore <span style="color:var(--shopee-color-primary)">4.839.000+ Afiliados</span> na Shopee para impulsionar suas vendas</div>
+                  <button style="border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 12px;font-size:14px;cursor:pointer;flex-shrink:0;white-space:nowrap" style-hover="background:var(--shopee-color-primary-bg)">Explore Agora</button>
+                </div>
+                <div style="position:absolute;left:0;right:0;bottom:0;height:80px">
+                  <span style="position:absolute;left:18%;top:28px;width:24px;height:24px;border-radius:50%;background:var(--shopee-color-fill)"></span>
+                  <span style="position:absolute;left:42%;top:0;width:32px;height:32px;border-radius:50%;background:var(--shopee-color-fill)"></span>
+                  <span style="position:absolute;left:30%;top:46px;width:36px;height:36px;border-radius:50%;background:var(--shopee-color-fill)"></span>
+                  <span style="position:absolute;left:52%;top:40px;width:44px;height:44px;border-radius:50%;background:var(--shopee-color-fill)"></span>
+                  <span style="position:absolute;left:78%;top:22px;width:28px;height:28px;border-radius:50%;background:var(--shopee-color-fill)"></span>
+                  <span style="position:absolute;left:72%;top:52px;width:24px;height:24px;border-radius:50%;background:var(--shopee-color-primary-hover)"></span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px;display:flex;flex-direction:column;gap:16px;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500">Lives</h3><a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a></div>
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;font-size:14px;line-height:20px;color:var(--shopee-color-text-secondary)">
+                <div>Vendas <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;color:var(--shopee-color-text);margin-top:4px">-</div></div>
+                <div>Pedido <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;color:var(--shopee-color-text);margin-top:4px">-</div></div>
+                <div>Conversão <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;color:var(--shopee-color-text);margin-top:4px">-</div></div>
+                <div>CCU engajado <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span><div style="font-size:16px;line-height:24px;color:var(--shopee-color-text);margin-top:4px">-</div></div>
+              </div>
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;flex:1;display:flex;align-items:center;gap:16px">
+                <div style="position:relative;width:110px;height:110px;flex-shrink:0">
+                  <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><path d="M 20 85 A 45 45 0 1 1 90 85" fill="none" stroke="#FFF3D6" stroke-width="8" stroke-linecap="round"></path><circle cx="20" cy="85" r="5" fill="#FFBF00"></circle></svg>
+                  <div style="position:absolute;left:0;right:0;top:36px;text-align:center;font-size:12px;line-height:16px;color:var(--shopee-color-text-secondary)">Total de lives<div style="font-size:20px;line-height:28px;font-weight:700;color:var(--shopee-color-text);margin-top:4px">&lt;1 <span style="font-size:12px;font-weight:400">h</span></div></div>
+                </div>
+                <div style="min-width:0">
+                  <div style="font-size:16px;line-height:24px;font-weight:500">Aumente sua atividade!</div>
+                  <div style="font-size:14px;line-height:20px;color:var(--shopee-color-text-secondary);margin-top:4px"><span style="color:var(--shopee-color-warning-icon)">99%</span> dos criadores fazem mais lives do que você!</div>
+                  <button style="margin-top:12px;border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 16px;font-size:14px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Criar live</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500">Campanha</h3><a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a></div>
+            <div style="display:flex;flex-direction:column;align-items:center;padding:16px 0 12px">
+              <svg width="190" height="110" viewBox="0 0 190 110" fill="none" aria-hidden="true"><ellipse cx="95" cy="98" rx="46" ry="6" fill="#F0F0F0"></ellipse><path d="M42 34 118 12l6 62-76 4z" fill="#fff" stroke="#E0E0E0" stroke-width="1.5" stroke-linejoin="round"></path><path d="M118 12l6 62" stroke="#E0E0E0" stroke-width="1.5"></path><rect x="36" y="38" width="8" height="26" rx="3" fill="#fff" stroke="#E0E0E0" stroke-width="1.5"></rect><path d="M56 78l3 16h8l1-17z" fill="#fff" stroke="#E0E0E0" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="145" cy="24" r="4" fill="#EBEBEB"></circle><circle cx="136" cy="18" r="2.5" fill="#F0F0F0"></circle><circle cx="147" cy="8" r="3" stroke="#EBEBEB"></circle></svg>
+              <div style="margin-top:12px;font-size:20px;line-height:28px;color:var(--shopee-color-text-tertiary)">Nenhuma Campanha Disponível</div>
+              <button style="margin-top:20px;border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 16px;font-size:16px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Ver campanhas nomeadas</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px">
+            <h3 style="margin:0 0 16px;font-size:20px;line-height:28px;font-weight:500">Desempenho da loja</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <div>
+                <b style="display:block;color:var(--shopee-color-info);font-weight:500;font-size:16px;line-height:24px">Excelente</b>
+                <span style="display:block;color:var(--shopee-color-text-tertiary);font-size:12px;line-height:16px;margin-top:4px">Todas as métricas atingiram as metas</span>
+              </div>
+              <span style="color:var(--shopee-color-text-tertiary);display:inline-flex;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></span>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 12px 20px 20px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-right:4px;margin-bottom:12px">
+              <h3 style="margin:0;white-space:nowrap;font-size:20px;line-height:28px;font-weight:500">Dicas de Negócios</h3>
+              <span style="white-space:nowrap;font-size: 12px; line-height: 20px; color: var(--shopee-color-text-tertiary)">5 Recomendações</span>
+            </div>
+            <div class="dicas-scroll" style="max-height:620px;overflow-y:auto;padding-right:8px;display:flex;flex-direction:column;gap:12px">
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:24px"><img src="assets/dica-icone.png" alt="" style="width:28px;height:28px;border-radius:50%;display:block;flex-shrink:0"><span style="font-size: 14px">Alcance <span style="color:var(--shopee-color-primary)">15%</span> mais vendas em seus produtos com alto potencial.</span></div>
+                <div style="display:flex;gap:16px;padding-left:4px">
+                  <img src="assets/anel.png" alt="Anel dourado com pedra" style="width:72px;height:72px;border-radius:2px;object-fit:cover;flex-shrink:0;display:block">
+                  <div style="font-size:14px;line-height:24px;color:var(--shopee-color-text-tertiary);min-width:0"><div style="color:var(--shopee-color-text);font-size:14px">Anel</div><div style="font-size: 13px">Orçamento: <span style="color:var(--shopee-color-text)">Ilimitado</span> ✎</div><div style="font-size: 13px">Meta de ROAS: <span style="color:var(--shopee-color-text)">5,81 - 10,15</span></div></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end"><button style="border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 16px;font-size:14px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Criar</button></div>
+              </div>
+
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;gap:8px;align-items:center;font-size:16px;line-height:24px"><img src="assets/dica-icone.png" alt="" style="width:28px;height:28px;border-radius:50%;display:block;flex-shrink:0"><span>Crie 30 Prêmios de Seguidor</span></div>
+                <div style="background:var(--shopee-color-primary-bg);border-radius:4px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:13px;line-height:18px;color:var(--shopee-color-primary)"><span style="font-size:13px;line-height:18px;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Receba <b style="font-size:15px">5</b> espaços extras para impulsionar seus produtos</span><img src="assets/trofeu-transparente.png" alt="" style="width:44px;height:auto;flex-shrink:0;display:block"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;line-height:20px;color:var(--shopee-color-text-tertiary)">Regras <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span></span><button style="border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 20px;font-size:14px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Ir</button></div>
+              </div>
+
+              <div style="border:1px solid var(--shopee-color-border);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:24px"><img src="assets/dica-icone.png" alt="" style="width:28px;height:28px;border-radius:50%;display:block;flex-shrink:0"><span>Crie 50 promoções de Leve Mais por Menos</span></div>
+                <div style="background:var(--shopee-color-primary-bg);border-radius:4px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:13px;line-height:18px;color:var(--shopee-color-primary)"><span style="font-size:13px;line-height:18px;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Receba <b style="font-size:15px">2</b> espaços extras para impulsionar seus produtos</span><img src="assets/trofeu-transparente.png" alt="" style="width:44px;height:auto;flex-shrink:0;display:block"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;line-height:20px;color:var(--shopee-color-text-tertiary)">Regras <span style="display:inline-block;width:14px;height:14px;border:1px solid var(--shopee-color-text-tertiary);border-radius:50%;box-sizing:border-box;font-size:9px;line-height:12px;text-align:center;vertical-align:middle">?</span></span><button style="border:1px solid var(--shopee-color-primary);background:#fff;color:var(--shopee-color-primary);border-radius:4px;height:32px;padding:0 20px;font-size:14px;cursor:pointer" style-hover="background:var(--shopee-color-primary-bg)">Ir</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border-radius:8px;box-shadow:var(--shopee-shadow-sm);padding:20px 24px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
+              <h3 style="margin:0;font-size:20px;line-height:28px;font-weight:500">Avisos</h3>
+              <a href="#" style="font-size:14px;display:inline-flex;align-items:center;gap:2px">Mais<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m9.19 8-3.97 3.97a.75.75 0 1 0 1.06 1.06l4.5-4.5a.75.75 0 0 0 0-1.06l-4.5-4.5a.75.75 0 0 0-1.06 1.06z"></path></svg></a>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:20px">
+              <span style="color:var(--shopee-color-primary);display:inline-flex;flex-shrink:0;margin-top:3px"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.82 1.277a5.68 5.68 0 0 0 1.659 3.385A5.69 5.69 0 0 1 14 9.41c0 2.164-1.586 4.375-3.144 4.879l-.217.07q.129-.095.217-.213.48-.651.612-1.844.258-2.32-1.551-4.43c-.057-.066-.162-.033-.156.047l.036.508q.099 1.566-.056 2.027c-.246.738-.677 1.28-1.151 1.31q-1.12.07-1.637-.949c-.032-.062-.157-.058-.187.011q-.48 1.116-.095 2.318.197.618.682 1.111c.233.238.637.469 1.144.55-.632.023-1.296-.079-2.085-.37C4.658 13.79 3 11.698 3 9.41c0-1.538.6-2.933 1.572-3.95.037-.039.095-.075.147-.07.063.008.119.067.122.122.09 1.31.498 2.33 1.351 3.17.097.095.167.031.11-.09-.341-.727-.378-1.43-.378-2.367 0-2.156 1.178-4.03 2.91-4.98l.202-.105c.464-.269.752-.11.784.137"></path></svg></span>
+              <div><b style="display:block;font-size:16px;line-height:24px;font-weight:500">Pronto para Black Friday?</b><span style="display:block;font-size:14px;line-height:20px;color:var(--shopee-color-text-secondary);margin-top:4px">Faltam poucos dias! Aproveite para preparar sua operação. Confira estoque, anúncios e promoções.</span><span style="display:block;font-size:14px;line-height:20px;color:var(--shopee-color-text-tertiary);margin-top:4px">Hoje 08:00</span></div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <span style="color:var(--shopee-color-primary);display:inline-flex;flex-shrink:0;margin-top:3px"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.82 1.277a5.68 5.68 0 0 0 1.659 3.385A5.69 5.69 0 0 1 14 9.41c0 2.164-1.586 4.375-3.144 4.879l-.217.07q.129-.095.217-.213.48-.651.612-1.844.258-2.32-1.551-4.43c-.057-.066-.162-.033-.156.047l.036.508q.099 1.566-.056 2.027c-.246.738-.677 1.28-1.151 1.31q-1.12.07-1.637-.949c-.032-.062-.157-.058-.187.011q-.48 1.116-.095 2.318.197.618.682 1.111c.233.238.637.469 1.144.55-.632.023-1.296-.079-2.085-.37C4.658 13.79 3 11.698 3 9.41c0-1.538.6-2.933 1.572-3.95.037-.039.095-.075.147-.07.063.008.119.067.122.122.09 1.31.498 2.33 1.351 3.17.097.095.167.031.11-.09-.341-.727-.378-1.43-.378-2.367 0-2.156 1.178-4.03 2.91-4.98l.202-.105c.464-.269.752-.11.784.137"></path></svg></span>
+              <div><b style="display:block;font-size:16px;line-height:24px;font-weight:500">Código de Devolução — ativação gradual</b><span style="display:block;font-size:14px;line-height:20px;color:var(--shopee-color-text-secondary);margin-top:4px">A ativação do código de confirmação de 4 dígitos para devolução de pacotes será feita de forma gradual. O código pode ainda não estar disponível no Centro de Transferência. Fique atento para utilizá-lo assim que for ativado. Saiba mais.</span><span style="display:block;font-size:14px;line-height:20px;color:var(--shopee-color-text-tertiary);margin-top:4px">11 de novembro de 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fff;align-self:stretch;min-height:calc(100vh - 56px);position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:16px;border-left:1px solid var(--shopee-color-border-secondary)">
+        <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;right:100%;top:0;width:340px;height:calc(100vh - 56px);box-sizing:border-box;background:#fff;box-shadow:-4px 0 12px rgba(0,0,0,.08);z-index:30;display:flex;flex-direction:column;text-align:left">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0">
+              <div style="font-size: 18px; line-height: 28px; font-weight: 600; color: var(--shopee-color-primary)">Notificação</div>
+              <div style="display:flex;align-items:center;gap:12px;color:var(--shopee-color-text-secondary)"><span style="display:inline-flex;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"></path><path d="M20 4v4.5h-4.5"></path></svg></span><span style="width:1px;height:14px;background:#DDD"></span><span onClick="{{ toggleNotif }}" role="button" aria-label="Fechar notificações" style="display:inline-flex;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6"></path><path d="m12 6 6 6-6 6"></path></svg></span></div>
+            </div>
+            <div style="margin:12px 20px 0;border-bottom:1px solid #EEEEEE;overflow:hidden;position:relative">
+              <div style="{{ tabsInner }}">
+                <sc-for list="{{ notifTabs }}" as="nt" hint-placeholder-count="3">
+                  <div onClick="{{ nt.pick }}" role="button" style="{{ nt.style }}">{{ nt.label }}<sc-if value="{{ nt.showBadge }}" hint-placeholder-val="{{ false }}"><span style="background:var(--shopee-color-primary);color:#fff;border-radius:10px;font-size:11px;line-height:16px;padding:0 6px">{{ nt.badge }}</span></sc-if></div>
+                </sc-for>
+              </div>
+              <div style="position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;gap:6px;padding-left:20px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 35%)">
+                <span onClick="{{ tabsPrev }}" role="button" aria-label="Abas anteriores" style="{{ prevStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></span>
+                <span onClick="{{ tabsNext }}" role="button" aria-label="Próximas abas" style="{{ nextStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span>
+              </div>
+            </div>
+            <div class="dicas-scroll" style="flex:1;overflow-y:auto"><sc-if value="{{ isAlertas }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-bottom:1px solid #F0F0F0"><sc-for list="{{ alertPills }}" as="pl" hint-placeholder-count="4"><div onClick="{{ pl.pick }}" role="button" style="{{ pl.style }}">{{ pl.label }}</div></sc-for></div><sc-for list="{{ alertRows }}" as="al" hint-placeholder-count="5"><div style="position:relative;padding:14px 20px;border-bottom:1px solid #F0F0F0"><div><span style="{{ al.tagStyle }}">{{ al.tag }}</span></div><div style="margin-top:6px;font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text)">{{ al.title }} <span class="tip-wrap tip-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;color:#8C8C8C"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"></circle><path d="M9 9.4a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><circle cx="12" cy="17.9" r="1.3" fill="currentColor"></circle></svg><span class="tip-box"><span style="display:block;background:#fff;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:16px 20px;width:100%;box-sizing:border-box;text-align:left;font-size:14px;line-height:20px;color:var(--shopee-color-text);font-weight:400"><b style="display:block;font-weight:500">Definição</b><span style="display:block">{{ al.tipDef }}</span><sc-if value="{{ al.showTips }}" hint-placeholder-val="{{ true }}"><b style="display:block;font-weight:500">Dicas</b><b style="display:block;font-weight:500">{{ al.tipSub }}</b><ul style="margin:0;padding-left:20px;list-style:disc"><sc-for list="{{ al.tipItems }}" as="ti" hint-placeholder-count="3"><li style="margin:0">{{ ti.text }}</li></sc-for></ul></sc-if><a href="SC_Alerts_Test_Done.html" style="display:block">Como Resolver</a></span></span></span></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">{{ al.text }}</div><div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div style="display:flex;align-items:center;gap:12px;font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary)"><span>{{ al.deadline }}</span><sc-if value="{{ al.overdue }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;color:var(--shopee-color-error)"><span style="width:6px;height:6px;border-radius:50%;background:var(--shopee-color-error)"></span>Vencido</span></sc-if></div><sc-if value="{{ al.showBtn }}" hint-placeholder-val="{{ true }}"><a href="SC_Alerts_Test_Done.html" style="flex-shrink: 0; border: 1px solid var(--shopee-color-primary); background: #fff; color: var(--shopee-color-primary); border-radius: 4px; height: 28px; padding: 0 14px; font-size: 12px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none" style-hover="background:var(--shopee-color-primary-bg);text-decoration:none">Resolver</a></sc-if></div></div></sc-for></sc-if><sc-if value="{{ isNovidades }}" hint-placeholder-val="{{ true }}"><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Potencialize vendas com Afiliados</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">25/11/2026 13:54</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Aprenda a potencializar suas campanhas de fim de ano com a Ferramenta Afiliados do Vendedor<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Queremos ouvir você</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">25/11/2026 13:01</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Responda a uma pesquisa de satisfação criada para oferecermos serviços cada vez melhores<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Alerta de ativação de login com Im...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">25/11/2026 09:51</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">O login com <b>Impressão digital</b> foi ativado para sua conta em <b>Osasco, BR</b>, no dispositivo <b>POCO</b> às<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pacotes de Ads + ChatGPT</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">24/11/2026 17:00</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Garanta seus pacotes de Ads até a Black Friday e ganhe 6 meses de ChatGPT grátis. Prepare sua lo<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Desconto com margem📈</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">24/11/2026 15:01</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Saiba como gerar descontos atrativos antes de entrar na Black Friday e venda com mais segurança<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Sua loja pode vender mais!</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">24/11/2026 14:00</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">+R$ 2 bi faturados por clientes. Escale suas vendas na Shopee em 3 meses com a ICOMM!</div></div></sc-if><sc-if value="{{ isMarketing }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Para receber seus créditos de anúnci...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">25/11/2026 09:04</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Ganhe créditos de anúncios gratuitos completando <b style="color:var(--shopee-color-text);font-weight:500">Programa GMV Max da Loja do Shopee Ads</b>!</div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Para receber mais créditos de anúnci...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">21/11/2026 09:03</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">O programa <b style="color:var(--shopee-color-text);font-weight:500">Programa GMV Max da Loja do Shopee Ads</b> irá acabar em <b style="color:var(--shopee-color-text);font-weight:500">22/11/2026</b>!! Esta é sua última c<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Para receber mais créditos de anúnci...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">19/11/2026 09:04</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">O programa <b style="color:var(--shopee-color-text);font-weight:500">Programa GMV Max da Loja do Shopee Ads</b> irá acabar em <b style="color:var(--shopee-color-text);font-weight:500">22/11/2026</b>!! Esta é sua última c<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Falha ao recarregar automaticament...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">19/11/2026 04:22</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Não foi possível recarregar <b style="color:var(--shopee-color-text);font-weight:500">R$200,00</b> automaticamente seu crédito de anúncios devido ao saldo insufic<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Falha ao recarregar automaticament...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">18/11/2026 16:22</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Não foi possível recarregar <b style="color:var(--shopee-color-text);font-weight:500">R$200,00</b> automaticamente seu crédito de anúncios devido ao saldo insufic<span>... </span><a href="#">Texto completo</a></div></div><div style="padding:14px 20px;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-size:14px;line-height:20px;font-weight:500;color:var(--shopee-color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Falha ao recarregar automaticament...</div><div style="font-size:12px;line-height:16px;color:var(--shopee-color-text-tertiary);white-space:nowrap">18/11/2026 15:19</div></div><div style="margin-top:4px;font-size:12px;line-height:18px;color:var(--shopee-color-text-secondary)">Não foi possível recarregar <b style="color:var(--shopee-color-text);font-weight:500">R$200,00</b> automaticamente seu crédito de anúncios devido ao saldo insufic<span>... </span><a href="#">Texto completo</a></div></div></sc-if><sc-if value="{{ isLoja }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 20px;text-align:center;font-size:14px;line-height:20px;color:var(--shopee-color-text-tertiary)">Nenhuma notificação nova.</div></sc-if></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ alertsVisible }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;right:calc(100% + 14px);top:56px;width:380px;z-index:30">
+          <span aria-hidden="true" style="position:absolute;right:-5px;top:38px;width:12px;height:12px;background:#FDF3F1;transform:rotate(45deg);box-shadow:2px -2px 4px rgba(0,0,0,.06)"></span>
+          <div style="position:relative;box-sizing:border-box;background:#fff;background-image:linear-gradient(180deg,#fff3f1 0%,#fff 55%);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.16);padding:20px 24px 8px">
+            <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none;z-index:0"><img src="assets/alerta-marca.png" alt="" style="position:absolute;right:0;bottom:0;width:91px;height:97px"></div>
+            <div style="position:relative;z-index:1">
+              <div onClick="{{ toggleAlerts }}" role="button" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;cursor:pointer;user-select:none">
+                <div style="font-size:18px;line-height:26px;font-weight:500;color:var(--shopee-color-text)">Alertas Críticos da Conta</div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--shopee-color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ alertsChevron }}"><path d="m6 9 6 6 6-6"></path></svg>
+              </div>
+              <div style="margin-top: 4px; padding-bottom: 12px; font-size: 12px; line-height: 20px; color: var(--shopee-color-text-tertiary)">Problemas que exigem sua ação para evitar o bloqueio da conta e a suspensão das vendas.</div>
+              <sc-if value="{{ alertsOpen }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+                  <div style="{{ a.style }}">
+                    <div style="flex:1;min-width:0">
+                      <div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px"><span style="background: var(--shopee-color-error-bg); color: var(--shopee-color-error); padding: 0 4px; border-radius: 2px; font-weight: 600">Crítico</span><span style="color:var(--shopee-color-error)">{{ a.deadline }}</span></div>
+                      <div style="margin-top: 4px; font-size: 12px; line-height: 20px; color: var(--shopee-color-text)">{{ a.text }} <span class="tip-wrap tip-left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;color:#8C8C8C"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"></circle><path d="M9 9.4a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><circle cx="12" cy="17.9" r="1.3" fill="currentColor"></circle></svg><span class="tip-box"><span style="display:block;background:#fff;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:16px 20px;width:300px;box-sizing:border-box;text-align:left;font-size:14px;line-height:20px;color:var(--shopee-color-text);font-weight:400"><b style="display:block;font-weight:500">Definição</b><span style="display:block">{{ a.tipDef }}</span><b style="display:block;font-weight:500">Dicas</b><b style="display:block;font-weight:500">{{ a.tipSub }}</b><ul style="margin:0;padding-left:20px;list-style:disc"><sc-for list="{{ a.tipItems }}" as="ti" hint-placeholder-count="3"><li style="margin:0">{{ ti.text }}</li></sc-for></ul><a href="SC_Alerts_Test_Done.html" style="display:block">Como Resolver</a></span></span></span></div>
+                    </div>
+                    <a href="SC_Alerts_Test_Done.html" style="flex-shrink: 0; border: 1px solid var(--shopee-color-primary); background: #fff; color: var(--shopee-color-primary); border-radius: 4px; height: 28px; padding: 0 14px; font-size: 12px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none" style-hover="background:var(--shopee-color-primary-bg);text-decoration:none">Resolver</a>
+                  </div>
+                </sc-for>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+        <img src="assets/seller_ai_avatar.png" alt="Avatar do assistente" style="width:32px;height:32px;border-radius:50%;display:block;object-fit:cover">
+        <div onClick="{{ toggleNotif }}" role="button" style="{{ bellWrap }}">
+        <span role="img" aria-label="Notificações: mais de 99" style="position:relative;display:block;width:19.86px;height:23.47px;color:#DE5A3C">
+          <svg width="19.86" height="23.47" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true"><path d="M11 3a6.5 6.5 0 0 0-6.5 6.5V15L2 19.5V21h18v-1.5L17.5 15V9.5A6.5 6.5 0 0 0 11 3z"></path><path d="M8.5 22.5a2.5 2.5 0 0 0 5 0z"></path></svg>
+          <span style="position:absolute;left:-7.2px;top:-12.6px;background:#DE5A3C;color:#fff;border-radius:12.6px;padding:1.8px 8.1px;font-size:12.6px;line-height:18px;white-space:nowrap">99+</span>
+        </span>
+        </div>
+        <span role="img" aria-label="Mensagens: mais de 99" style="position:relative;display:block;width:27.08px;height:25.27px;margin-top:40px;color:#DE5A3C">
+          <svg width="27.08" height="25.27" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="17" rx="8.5" ry="7.5"></ellipse><path d="M24 22l3 4-6-2z"></path><ellipse cx="10" cy="13" rx="9.5" ry="8.5"></ellipse><path d="M4 19l-2 5 7-3z"></path><circle cx="6" cy="13" r="1.4" fill="#fff"></circle><circle cx="10" cy="13" r="1.4" fill="#fff"></circle><circle cx="14" cy="13" r="1.4" fill="#fff"></circle></svg>
+          <span style="position:absolute;left:-3.6px;top:-14.4px;background:#DE5A3C;color:#fff;border-radius:12.6px;padding:1.8px 8.1px;font-size:12.6px;line-height:18px;white-space:nowrap">99+</span>
+        </span>
+      </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { closed: {}, menuOpen: false, alertsOpen: true, notifOpen: false, tabsShifted: false, activeTab: 'alertas', alertFilter: 'all' };
+  renderVals() {
+    const data = [
+      ['Pedido', ['Meus Pedidos', 'Envio em massa', 'Centro de Transferência', 'Retornos e Pedidos cancelados', 'Configurações de Envio']],
+      ['Produto', ['Produtos', '+ Novo Produto', 'Produto Padronizado Shopee', 'Meu Inventário', 'Otimizador de IA']],
+      ['Fulfillment', ['Full']],
+      ['Central de Marketing', ['Central de Marketing', 'Melhor Oferta', 'Shopee Ads', 'Anúncios de tráfego externo', 'Afiliados do Vendedor', 'Live & Video', 'Desconto', 'Oferta Relâmpago da Loja', 'Campanha', 'Plataforma internacional']],
+      ['Atendimento ao Cliente', ['Gestão de chat', 'Assistente IA de Chat', 'Gerenciamento de Revisões']],
+      ['Finanças', ['Minha Renda', 'Saldo da Carteira', 'Shopee Acelera', 'Contas Bancárias']],
+      ['Dados', ['Informações Gerenciais', 'Desempenho da Conta']],
+      ['Loja', ['Perfil da loja', 'Decoração da Loja', 'Configurações da loja', 'Alertas Críticos', 'Gestão de Contestação', 'Missões do vendedor']]
+    ];
+    const groups = data.map(([title, items], i) => {
+      const open = !this.state.closed[title];
+      return {
+        title,
+        open,
+        items: items.map((label) => label === 'Alertas Críticos' ? { label, isLink: true, isPlain: false, href: 'SC_Alerts_Page_Reg.html' } : { label, isLink: false, isPlain: true, href: '' }),
+        toggle: () => this.setState({ closed: { ...this.state.closed, [title]: open } }),
+        headStyle: {
+          padding: (i === 0 ? '0' : '28px') + ' 20px 8px',
+          color: 'var(--shopee-color-text-tertiary)',
+          fontSize: '16px',
+          lineHeight: '24px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          gap: '8px',
+          cursor: 'pointer',
+          userSelect: 'none'
+        },
+        arrowStyle: { flexShrink: 0, transform: open ? 'none' : 'rotate(180deg)', transition: 'transform .15s' }
+      };
+    });
+    const menuOpen = this.state.menuOpen;
+    const toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
+    const closeMenu = () => this.setState({ menuOpen: false });
+    const chevronStyle = { flexShrink: 0, transform: menuOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' };
+    const shifted = this.state.tabsShifted;
+    const activeTab = this.state.activeTab;
+    const tabDefs = [
+      { key: 'alertas', label: 'Alertas Críticos da Conta', badge: '3' },
+      { key: 'novidades', label: 'Novidades da Shopee', badge: '1' },
+      { key: 'marketing', label: 'Marketing', badge: '12' },
+      { key: 'loja', label: 'Loja', badge: '99+' }
+    ];
+    const notifTabs = tabDefs.map((t) => {
+      const on = activeTab === t.key;
+      return {
+        label: t.label,
+        badge: t.badge,
+        showBadge: !on,
+        pick: () => this.setState({ activeTab: t.key }),
+        style: {
+          padding: '8px 0 10px', fontSize: '14px', lineHeight: '20px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer',
+          color: on ? 'var(--shopee-color-primary)' : 'var(--shopee-color-text)',
+          fontWeight: on ? 500 : 400,
+          borderBottom: on ? '3px solid var(--shopee-color-primary)' : '3px solid transparent',
+          marginBottom: '-1px'
+        }
+      };
+    });
+    const alertFilter = this.state.alertFilter;
+    const tagStyles = {
+      critical: { background: '#FFE9E8', color: '#FF4742', padding: '0 4px', borderRadius: '2px' },
+      pending: { background: '#FFF7E0', color: '#EDA500', padding: '0 4px', borderRadius: '2px' },
+      solved: { background: '#EBF9EF', color: '#30B566', padding: '0 4px', borderRadius: '2px' }
+    };
+    const allAlerts = [
+      { status: 'critical', tag: 'Crítico', deadline: 'Prazo: 10/02/2027', title: 'Configurações do emissor de nota fiscal', text: 'As configurações de emissão de nota fiscal estão desatualizadas. Atualize para evitar o cancelamento dos pedidos.', overdue: true, showBtn: true, showTips: true,
+        tipDef: 'As configurações do emissor de notas fiscais estão desatualizadas e podem impedir a emissão de notas.', tipSub: 'Atualize as configurações antes do prazo',
+        tipItems: ['Acesse as configurações do Emissor de Notas Fiscais.', 'Revise os dados fiscais da empresa (CNPJ, endereço e regime tributário).', 'Salve as alterações para voltar a emitir notas normalmente.'] },
+      { status: 'critical', tag: 'Crítico', deadline: 'Prazo: 20/01/2027', title: 'Certificado digital', text: 'Seu certificado digital irá expirar em breve. Atualize para evitar interrupções na emissão de nota fiscal.', overdue: false, showBtn: true, showTips: true,
+        tipDef: 'O certificado digital assina suas notas fiscais. Após o vencimento, nenhuma nota pode ser emitida.', tipSub: 'Renove antes da data de vencimento',
+        tipItems: ['Solicite um novo certificado à sua autoridade certificadora.', 'Envie o novo arquivo e a respectiva senha nas configurações do Emissor de Notas Fiscais.', 'Os pedidos em andamento não são interrompidos pela troca.'] },
+      { status: 'critical', tag: 'Crítico', deadline: 'Prazo: 06/03/2027', title: 'Informações da conta', text: 'Sua conta não atendeu aos critérios de revalidação trimestral. Faça os ajustes necessários para não ter a conta congelada.', overdue: false, showBtn: true, showTips: true,
+        tipDef: 'A revalidação trimestral confirma que os dados da sua conta continuam corretos.', tipSub: 'Faça os ajustes antes do prazo',
+        tipItems: ['Revise as informações cadastrais da conta.', 'Corrija os dados divergentes ou desatualizados.', 'Contas que não atenderem aos critérios podem ser congeladas.'] },
+      { status: 'pending', tag: 'Pendente', deadline: 'Prazo: 10/12/2026', title: 'Migração para CNPJ', text: 'Atualize de CPF para CNPJ para continuar operando na plataforma.', overdue: false, showBtn: false, showTips: false,
+        tipDef: 'São problemas que você já corrigiu e que estão sendo revisados pela Shopee. Aguarde até que o alerta seja movido para "Resolvido".', tipSub: '', tipItems: [] },
+      { status: 'solved', tag: 'Resolvido', deadline: 'Prazo: 10/12/2026', title: 'CEP inválido.', text: 'Mantenha os dados de endereço atualizados para evitar a suspensão da conta.', overdue: false, showBtn: false, showTips: true,
+        tipDef: 'Alertas cuja ação já foi concluída com sucesso.', tipSub: 'Mantenha os dados atualizados',
+        tipItems: ['Revise periodicamente os dados da conta.', 'Novos alertas podem surgir após mudanças cadastrais.'] }
+    ];
+    const alertRows = allAlerts
+      .filter((a) => alertFilter === 'all' || a.status === alertFilter)
+      .map((a) => ({ ...a, tagStyle: tagStyles[a.status], tipItems: a.tipItems.map((text) => ({ text })) }));
+    const countAlerts = (k) => allAlerts.filter((a) => k === 'all' || a.status === k).length;
+    const pillDefs = [['all', 'Todos'], ['critical', 'Crítico'], ['pending', 'Pendente'], ['solved', 'Resolvido']];
+    const alertPills = pillDefs.map(([key, label]) => {
+      const on = alertFilter === key;
+      return {
+        label: label + ' (' + countAlerts(key) + ')',
+        pick: () => this.setState({ alertFilter: key }),
+        style: {
+          cursor: 'pointer', whiteSpace: 'nowrap', fontSize: '14px', lineHeight: '20px', padding: '4px 16px', borderRadius: '16px',
+          border: on ? '1px solid var(--shopee-color-primary)' : '1px solid #E0E0E0',
+          color: on ? 'var(--shopee-color-primary)' : 'var(--shopee-color-text)',
+          background: '#fff'
+        }
+      };
+    });
+    const isAlertas = activeTab === 'alertas';
+    const isNovidades = activeTab === 'novidades';
+    const isMarketing = activeTab === 'marketing';
+    const isLoja = activeTab === 'loja';
+    const tabsPrev = () => this.setState({ tabsShifted: false });
+    const tabsNext = () => this.setState({ tabsShifted: true });
+    const tabsInner = { display: 'flex', alignItems: 'flex-end', gap: '20px', width: 'max-content', transform: shifted ? 'translateX(-300px)' : 'none', transition: 'transform .2s' };
+    const prevStyle = { display: 'inline-flex', cursor: shifted ? 'pointer' : 'default', color: shifted ? 'var(--shopee-color-text)' : '#BFBFBF' };
+    const nextStyle = { display: 'inline-flex', cursor: shifted ? 'default' : 'pointer', color: shifted ? '#BFBFBF' : 'var(--shopee-color-text)' };
+    const notifOpen = this.state.notifOpen;
+    const toggleNotif = () => this.setState(this.state.notifOpen ? { notifOpen: false } : { notifOpen: true, activeTab: 'alertas', tabsShifted: false, alertFilter: 'all' });
+    const alertsVisible = !notifOpen;
+    const bellWrap = { width: '100%', display: 'flex', justifyContent: 'center', padding: '12px 0', marginTop: '12px', cursor: 'pointer', background: notifOpen ? '#FFF1EE' : 'transparent' };
+    const alertsOpen = this.state.alertsOpen;
+    const toggleAlerts = () => this.setState({ alertsOpen: !this.state.alertsOpen });
+    const alertsChevron = { flexShrink: 0, marginTop: '4px', transform: alertsOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' };
+    const alertData = [
+      { deadline: 'Prazo: 10/02/2027', text: 'As configurações de emissão de nota fiscal estão desatualizadas. Atualize agora.', tipDef: "As configurações do emissor de notas fiscais estão desatualizadas e podem impedir a emissão de notas.", tipSub: "Atualize as configurações antes do prazo", tipItems: [{"text": "Acesse as configurações do Emissor de Notas Fiscais."}, {"text": "Revise os dados fiscais da empresa (CNPJ, endereço e regime tributário)."}, {"text": "Salve as alterações para voltar a emitir notas normalmente."}] },
+      { deadline: 'Prazo: 20/01/2027', text: 'Seu certificado digital está expirando. Atualize-o para evitar interrupções na emissão de nota fiscal.', tipDef: "O certificado digital assina suas notas fiscais. Após o vencimento, nenhuma nota pode ser emitida.", tipSub: "Renove antes da data de vencimento", tipItems: [{"text": "Solicite um novo certificado à sua autoridade certificadora."}, {"text": "Envie o novo arquivo e a respectiva senha nas configurações do Emissor de Notas Fiscais."}, {"text": "Os pedidos em andamento não são interrompidos pela troca."}] },
+      { deadline: 'Prazo: 06/03/2027', text: 'Sua conta não atendeu aos critérios de revalidação trimestral. Faça os ajustes necessários ou sua conta será congelada.', tipDef: "A revalidação trimestral confirma que os dados da sua conta continuam corretos.", tipSub: "Faça os ajustes antes do prazo", tipItems: [{"text": "Revise as informações cadastrais da conta."}, {"text": "Corrija os dados divergentes ou desatualizados."}, {"text": "Contas que não atenderem aos critérios podem ser congeladas."}] }
+    ];
+    const alerts = alertData.map((a, i) => ({
+      ...a,
+      style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '16px 0', borderTop: '1px solid #EEEEEE' }
+    }));
+    return { groups, menuOpen, toggleMenu, closeMenu, chevronStyle, alertsOpen, toggleAlerts, alertsChevron, alerts, notifOpen, toggleNotif, alertsVisible, bellWrap, tabsPrev, tabsNext, tabsInner, prevStyle, nextStyle, notifTabs, isAlertas, isNovidades, isMarketing, isLoja, alertRows, alertPills };
+  }
+}
+</script>
+
+</body>
+</html>
