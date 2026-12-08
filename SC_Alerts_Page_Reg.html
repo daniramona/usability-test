@@ -87,7 +87,7 @@
                   <div><span style="{{ row.statusStyle }}">{{ row.statusTag }}</span></div>
                   <div style="font-size:14px;line-height:20px">
                     <sc-if value="{{ row.hasGo }}" hint-placeholder-val="{{ true }}"><a href="SC_Alerts_Test_Done.html" style="display:block">Resolver</a></sc-if>
-                    <sc-if value="{{ row.hasHow }}" hint-placeholder-val="{{ true }}"><a href="SC_Alerts_Test_Done.html" style="display:block"><br></a></sc-if>
+                    <sc-if value="{{ row.hasHow }}" hint-placeholder-val="{{ true }}"><a href="SC_Alerts_Test_Done.html" style="display:block">Como Resolver</a></sc-if>
                   </div>
                 </div>
               </sc-for>
@@ -121,7 +121,7 @@ class Component extends DCLogic {
       { status: 'critical', tag: 'Crítico', type: 'Configurações do emissor de nota fiscal', reason: 'As configurações de emissão de nota fiscal estão desatualizadas. Atualize para evitar o cancelamento dos pedidos.', deadline: '10/02/2027', overdue: true, hasGo: true, hasHow: true },
       { status: 'critical', tag: 'Crítico', type: 'Certificado digital', reason: 'Seu certificado digital irá expirar em breve. Atualize para evitar interrupções na emissão de nota fiscal.', deadline: '20/01/2027', overdue: false, hasGo: true, hasHow: true },
       { status: 'critical', tag: 'Crítico', type: 'Informações da conta', reason: 'Sua conta não atendeu aos critérios de revalidação trimestral. Faça os ajustes necessários para não ter a conta congelada.', deadline: '06/03/2027', overdue: false, hasGo: true, hasHow: true },
-      { status: 'solved', tag: 'Resolvido', type: 'Migração para CNPJ', reason: 'Atualize de CPF para CNPJ para continuar operando na plataforma.', deadline: '10/12/2026', overdue: false, hasGo: false, hasHow: true },
+      { status: 'solved', tag: 'Resolvido', type: 'Migração para CNPJ', reason: 'Atualize de CPF para CNPJ para continuar operando na plataforma.', deadline: '10/12/2026', overdue: false, hasGo: false, hasHow: false },
       { status: 'solved', tag: 'Resolvido', type: 'CEP inválido.', reason: 'Mantenha os dados de endereço atualizados para evitar a suspensão da conta.', deadline: '10/12/2026', overdue: false, hasGo: false, hasHow: false }
     ];
     const tagStyles = {
